@@ -3,7 +3,7 @@ import { defineConfig } from 'vite'
 import { VitePWA } from 'vite-plugin-pwa'
 
 export default defineConfig({
-  base: '/hammate/',
+  base: '/',
   plugins: [
     react(),
     VitePWA({
@@ -16,13 +16,13 @@ export default defineConfig({
         'icons/hammate-512.png',
       ],
       manifest: {
-        id: '/hammate/',
+        id: '/',
         lang: 'zh-CN',
         name: 'HamMate 火腿助手',
         short_name: 'HamMate',
         description: '业余无线电 A 类备考、频段查询和通联日志工具',
-        start_url: '/hammate/',
-        scope: '/hammate/',
+        start_url: '/',
+        scope: '/',
         display: 'standalone',
         orientation: 'portrait',
         background_color: '#ffffff',

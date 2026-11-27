@@ -32,6 +32,8 @@ jobs:
         run: npm test
       - name: Build site
         run: npm run build
+      - name: Verify custom-domain build
+        run: node --test scripts/test-domain-build.mjs
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
         with:

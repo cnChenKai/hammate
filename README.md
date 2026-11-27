@@ -34,7 +34,7 @@ npm run preview
 
 ## 部署
 
-在线体验：[HamMate 火腿助手](https://cnchenkai.github.io/hammate/)。项目部署在 GitHub Pages，仓库名为 `hammate`，Vite `base` 为 `/hammate/`。`.github/workflows/pages.yml` 会在 `main` 或 `master` 分支更新及手动触发时构建并部署。
+在线体验：[HamMate 火腿助手](https://hammate.mubibai.com/)。项目部署在 GitHub Pages，使用自定义域名，Vite `base` 为 `/`。`.github/workflows/pages.yml` 会在 `main` 或 `master` 分支更新及手动触发时构建并部署。
 
 ## P2 Roadmap
 
