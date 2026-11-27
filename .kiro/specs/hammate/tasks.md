@@ -60,10 +60,10 @@
   - [x] 10.1 在指南页内加"考试资讯"条目：2027 年考试计划与报名入口链接，时间与链接标注"待核实"
   - _需求：需求 8_
 
-- [ ] 11. PWA、部署与提交材料
+- [x] 11. PWA、部署与提交材料
   - [x] 11.1 配好 vite-plugin-pwa 与 Manifest（含 192px、512px 图标占位图）
   - [x] 11.2 验证离线：首次加载后开飞行模式，刷新页面仍能刷题
-  - [ ] 11.3 `vite.config.ts` 设 `base: '/hammate/'`，部署到 GitHub Pages，拿到公开链接并验证
+  - [x] 11.3 `vite.config.ts` 设 `base: '/hammate/'`，部署到 GitHub Pages，拿到公开链接并验证
   - [x] 11.4 写项目 README.md（含 P2 Roadmap：QSL 卡片管理、摩尔斯电码练习、中继台地图）
-  - [ ] 11.5 确认仓库根目录有 `.kiro` 且未被 .gitignore 忽略；确认 LICENSE（MIT）在仓库里
+  - [x] 11.5 确认仓库根目录有 `.kiro` 且未被 .gitignore 忽略；确认 LICENSE（MIT）在仓库里
   - _需求：需求 6、需求 9_

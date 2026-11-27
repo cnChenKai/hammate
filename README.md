@@ -34,7 +34,7 @@ npm run preview
 
 ## 部署
 
-项目按 GitHub Pages 仓库名 `hammate` 配置，Vite `base` 为 `/hammate/`。`.github/workflows/pages.yml` 会在 `main` 或 `master` 分支更新及手动触发时构建并部署到 GitHub Pages。发布前需确认目标仓库名称与账号，并在仓库 Pages 设置中选择 GitHub Actions。
+在线体验：[HamMate 火腿助手](https://cnchenkai.github.io/hammate/)。项目部署在 GitHub Pages，仓库名为 `hammate`，Vite `base` 为 `/hammate/`。`.github/workflows/pages.yml` 会在 `main` 或 `master` 分支更新及手动触发时构建并部署。
 
 ## P2 Roadmap
 
