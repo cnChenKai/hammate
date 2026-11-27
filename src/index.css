@@ -1,0 +1,17 @@
+/* Tailwind CSS 入口 */
+@import "tailwindcss";
+
+/* 全局样式 */
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+/* 移动端安全区域支持（刘海屏/药丸屏底部） */
+.safe-area-inset-bottom {
+  padding-bottom: env(safe-area-inset-bottom);
+}
