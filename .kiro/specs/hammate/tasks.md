@@ -13,7 +13,7 @@
   - [x] 2.1 写 `src/types.ts`（Question、ChapterProgress、ExamSession、QSOEntry、BandEntry）
   - [x] 2.2 写 `src/lib/quiz.ts`：加载题库、章节索引、抽题算法、判分函数、图解映射
   - [x] 2.3 写 `src/lib/storage.ts`：localStorage 读写封装（`hammate.*` 前缀）
-  - [x] 2.4 验证：题库加载后共 683 题（547 单选 + 136 多选），章节 50 个；抽题每次 32 单选 + 8 多选、无重复
+  - [x] 2.4 验证：题库加载后共 683 题（547 单选 + 136 多选），章节 51 个；抽题每次 32 单选 + 8 多选、无重复
   - _需求：需求 9、需求 3_
 
 - [x] 3. 应用外壳与导航

@@ -1,16 +1,59 @@
 // 题库加载、章节索引、抽题、判分、图解映射
 
 import type { Question } from '../types';
-import questionBankData from '../../data/question-bank-a-2025.json';
+import { validateQuestionBank } from './bankValidation';
+// 题库 JSON 作为构建期静态资源输出（带哈希文件名），不打进 JS bundle；
+// Service Worker 预缓存该文件，首次在线加载后可离线使用。
+import questionBankUrl from '../../data/question-bank-a-2025.json?url';
 
 // 图解映射：题号 → 图片路径
 export const QUESTION_IMAGES: Record<string, string> = {
   'MC1-0665': `${import.meta.env.BASE_URL}images/LK0944.jpg`,
 };
 
-// 加载题库（静态导入）
-export function loadQuestionBank(): Question[] {
-  return questionBankData as Question[];
+// 题库加载缓存：同一会话内只下载一次；失败时清空，允许重试
+let bankPromise: Promise<Question[]> | null = null;
+let loadedBank: Question[] | null = null;
+
+async function fetchQuestionBank(): Promise<Question[]> {
+  let response: Response;
+  try {
+    response = await fetch(questionBankUrl);
+  } catch {
+    throw new Error('题库下载失败，请检查网络连接后重试');
+  }
+  if (!response.ok) {
+    throw new Error(`题库下载失败（HTTP ${response.status}），请稍后重试`);
+  }
+  let data: unknown;
+  try {
+    data = await response.json();
+  } catch {
+    throw new Error('题库文件解析失败，请重试');
+  }
+  return validateQuestionBank(data);
+}
+
+// 按需加载题库（异步）；校验不通过时 reject，不返回残缺数据
+export function loadQuestionBank(): Promise<Question[]> {
+  if (!bankPromise) {
+    bankPromise = fetchQuestionBank().then(
+      (questions) => {
+        loadedBank = questions;
+        return questions;
+      },
+      (error: unknown) => {
+        bankPromise = null;
+        throw error;
+      }
+    );
+  }
+  return bankPromise;
+}
+
+// 已加载成功的题库（未加载或加载失败时为 null）
+export function getLoadedQuestionBank(): Question[] | null {
+  return loadedBank;
 }
 
 // 按章节分组索引

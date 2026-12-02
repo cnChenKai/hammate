@@ -1,11 +1,15 @@
 // 刷题页面：章节选择 → 逐题练习 → 进度保存
 
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import type { Question } from '../types';
-import { loadQuestionBank, indexByChapter, getAllChapters } from '../lib/quiz';
+import { indexByChapter, getAllChapters } from '../lib/quiz';
+import { useQuestionBank } from '../lib/useQuestionBank';
 import { updateChapterProgress, addToWrongList, getWrongList, removeFromWrongList, clearWrongList } from '../lib/storage';
 import ChapterList from '../components/ChapterList';
 import QuestionCard from '../components/QuestionCard';
+import BankStatus from '../components/BankStatus';
+
+const EMPTY_QUESTIONS: Question[] = [];
 
 type ViewMode = 'chapters' | 'practice' | 'wrongBook';
 
@@ -16,10 +20,11 @@ export default function PracticePage() {
   const [wrongQuestions, setWrongQuestions] = useState<Question[]>([]);
   const [selectedWrongQuestionId, setSelectedWrongQuestionId] = useState<string | null>(null);
 
-  // 题库数据
-  const [allQuestions] = useState<Question[]>(() => loadQuestionBank());
-  const [chapterMap] = useState(() => indexByChapter(allQuestions));
-  const [chapters] = useState(() => getAllChapters(allQuestions));
+  // 题库数据（异步加载；未就绪时为空数组）
+  const bank = useQuestionBank();
+  const allQuestions = bank.status === 'ready' ? bank.questions : EMPTY_QUESTIONS;
+  const chapterMap = useMemo(() => indexByChapter(allQuestions), [allQuestions]);
+  const chapters = useMemo(() => getAllChapters(allQuestions), [allQuestions]);
 
   // 当前章节的题目列表
   const currentChapterQuestions = selectedChapter ? chapterMap.get(selectedChapter) || [] : [];
@@ -106,6 +111,19 @@ export default function PracticePage() {
   const currentWrongQuestion = selectedWrongQuestionId
     ? allQuestions.find(q => q.id === selectedWrongQuestionId)
     : null;
+
+  // 题库未就绪：显示加载中或失败重试，不进入刷题界面
+  if (bank.status !== 'ready') {
+    return (
+      <div className="min-h-full bg-gray-50">
+        <BankStatus
+          status={bank.status}
+          message={bank.status === 'error' ? bank.message : undefined}
+          onRetry={bank.retry}
+        />
+      </div>
+    );
+  }
 
   return (
     <div className="min-h-full bg-gray-50">

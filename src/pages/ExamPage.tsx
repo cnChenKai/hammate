@@ -2,7 +2,9 @@
 
 import { useState, useEffect, useRef } from 'react';
 import type { Question } from '../types';
-import { loadQuestionBank, selectExamQuestions, calculateExamScore, isExamPassed } from '../lib/quiz';
+import { selectExamQuestions, calculateExamScore, isExamPassed } from '../lib/quiz';
+import { useQuestionBank } from '../lib/useQuestionBank';
+import BankStatus from '../components/BankStatus';
 import { saveExamRecord } from '../lib/storage';
 import { QUESTION_IMAGES } from '../lib/quiz';
 import { createCountdown } from '../lib/countdown';
@@ -18,6 +20,9 @@ interface ExamResult {
 const EXAM_DURATION = 40 * 60; // 40 分钟 = 2400 秒
 
 export default function ExamPage() {
+  // 题库（异步加载）
+  const bank = useQuestionBank();
+
   // 考试状态
   const [state, setState] = useState<ExamState>('idle');
   const [questions, setQuestions] = useState<Question[]>([]);
@@ -90,8 +95,9 @@ export default function ExamPage() {
 
   // 开始考试
   const startExam = () => {
-    const allQuestions = loadQuestionBank();
-    const examQuestions = selectExamQuestions(allQuestions);
+    // 题库未就绪时不允许开考
+    if (bank.status !== 'ready') return;
+    const examQuestions = selectExamQuestions(bank.questions);
     const now = Date.now();
 
     // 同步更新 refs
@@ -194,13 +200,19 @@ export default function ExamPage() {
             <li>判分规则：单选答对得 1 分；多选必须选全且不多选才得 1 分</li>
             <li>时间到自动交卷</li>
           </ul>
-          <button
-            onClick={startExam}
-            className="w-full py-3 px-4 bg-blue-600 text-white rounded-lg font-medium
-                       hover:bg-blue-700 transition-colors"
-          >
-            开始考试
-          </button>
+          {bank.status === 'error' ? (
+            <BankStatus status="error" message={bank.message} onRetry={bank.retry} />
+          ) : (
+            <button
+              onClick={startExam}
+              disabled={bank.status !== 'ready'}
+              className="w-full py-3 px-4 bg-blue-600 text-white rounded-lg font-medium
+                         hover:bg-blue-700 transition-colors
+                         disabled:bg-gray-400 disabled:cursor-not-allowed"
+            >
+              {bank.status === 'ready' ? '开始考试' : '题库加载中…'}
+            </button>
+          )}
         </div>
       </div>
     );
